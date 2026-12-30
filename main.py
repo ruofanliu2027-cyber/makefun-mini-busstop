@@ -12,6 +12,10 @@ EXCUSE = (
 
 
 def main() -> None:
+    if not 1 <= len(EXCUSE) <= 280:
+        raise ValueError(f"excuse must be 1-280 chars, got {len(EXCUSE)}")
+    if EXCUSE.count(".") != 1 or not EXCUSE.endswith("."):
+        raise ValueError("excuse must be exactly one sentence ending in '.'")
     os.umask(0o022)
     output_dir = Path("/output")
     output_dir.mkdir(parents=True, exist_ok=True)
